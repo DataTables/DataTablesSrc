@@ -1,9 +1,10 @@
-import { arrayApply, callbackFire, dataSource } from '../api/support';
+import { arrayApply, callbackFire, dataSource, log } from '../api/support';
 import Dom from '../dom';
 import ext from '../ext/index';
 import { SearchInput, SearchObject, SearchOptions } from '../model/search';
 import { Context } from '../model/settings';
 import util from '../util';
+import { columnTypes } from './columns';
 import { getCellData } from './data';
 
 let __filter_div: HTMLDivElement;
@@ -251,7 +252,14 @@ function filterCreateSearch(
 			'.)*$';
 	}
 
-	return new RegExp(search, options.caseInsensitive ? 'i' : '');
+	try {
+		return new RegExp(search, options.caseInsensitive ? 'i' : '');
+	}
+	catch (e) {
+		log(null, 1, 'Invalid regular expression for search: ' + search);
+	}
+
+	return null;
 }
 
 // Update the filtering data for each row if needed (by invalidation or first
@@ -276,6 +284,9 @@ function filterData(settings: Context) {
 
 		if (row && !row.searchCellCache) {
 			const rowFilterData: string[] = [];
+
+			// Check if the column type was invalidated
+			columnTypes(settings);
 
 			for (j = 0, jen = columns.length; j < jen; j++) {
 				column = columns[j];

@@ -646,8 +646,8 @@ else if ( stripos( $dir_input, 'StateRestore' ) ) {
 
 	$dir_names = array(
 		'initialisation' => 'Initialisation and options',
-		'predefined' => 'Predefined states',
-		'bookmarks' => 'Bookmarking states',
+		'customisation' => 'Predefined states',
+		'bookmarks' => 'Bookmarking',
 		'integration' => 'DataTables extensions',
 		'styling' => 'Styling'
 	);
