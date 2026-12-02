@@ -5,13 +5,13 @@ import { GetFunction, JSON } from '../util/types';
 import ColumnSettings from './columns/settings';
 import { Language, Options } from './defaults';
 import {
-    AjaxData,
-    DataTableDom,
-    FunctionDrawCallback,
-    FunctionFormatNumber,
-    FunctionStateLoadCallback,
-    Layout,
-    OrderState
+	AjaxData,
+	DataTableDom,
+	FunctionDrawCallback,
+	FunctionFormatNumber,
+	FunctionStateLoadCallback,
+	Layout,
+	OrderState
 } from './interface';
 import { Row } from './row';
 import { SearchObject, SearchOptions } from './search';
@@ -200,6 +200,9 @@ export interface Context {
 	ajaxDataGet: boolean;
 
 	api: any; // TODO
+
+	/** Set if data types should be auto rendered or not */
+	autoRender: boolean;
 
 	/** Browser support parameters */
 	browser: {
@@ -537,6 +540,7 @@ const defaults: Partial<Context> = {
 	ajax: null,
 	ajaxDataGet: false,
 	api: null,
+	autoRender: false,
 	browser: {
 		barWidth: 0,
 		scrollbarLeft: false

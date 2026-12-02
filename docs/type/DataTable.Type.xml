@@ -16,7 +16,8 @@ interface DataTable.Type {
 	detect: (data: any) => (boolean | null) | {
 		oneOf: (data: any) => boolean,
 		allOf: (data: any) => boolean,
-		init: (settings: Object, column: Object, index: number) => boolean
+		init: (settings: Object, column: Object, index: number) => boolean,
+		priority: number // since v3.2
 	};
 	order: {
 		pre?: (data: any) => any;
@@ -52,11 +53,12 @@ function (data) {
 }
 ```
 
-As of DataTables 2.1 it is also possible to use an object with `oneOf`, `allOf` and `init` functions:
+As of DataTables 2.1 it is also possible to use an object with the following properties:
 
 * `allOf` - this is the same as the function above. All data points in the column must pass this function to allow a column to take this data type.
 * `oneOf` - At least one of the data points in the column must pass this function to allow the column to take this data type.
 * `init` - Run when type detection starts, to see if a column can be assigned a data type based on a property of the column other than the data.
+* `priority` (since v3.2) - The order in which data types are detected. The higher the number, the higher the priority. DataTables uses priorities `< 100` for its built in data types. It is suggested that if you have a custom data type, you set it to be 100 or higher. 100 is the default if a priority is not provided.
 
 
 ### order

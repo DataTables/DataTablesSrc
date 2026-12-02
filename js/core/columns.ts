@@ -1,6 +1,6 @@
 import { callbackFire, map } from '../api/support';
+import helpers from '../dataTypes/helpers';
 import Dom from '../dom';
-import helpers from '../ext/helpers';
 import ext from '../ext/index';
 import columnDefaults, {
 	Options as ColumnOptions,
@@ -282,7 +282,7 @@ export function getColumns(settings: Context, param: keyof ColumnModel) {
  * @returns Type name or false
  */
 function _typeResult(typeDetect: any, res: boolean | string | null) {
-	return res === true ? typeDetect._name : res;
+	return res === true ? typeDetect.name : res;
 }
 
 /**
@@ -323,7 +323,8 @@ export function columnTypes(settings: Context, originalTypes: string = '') {
 				let init;
 				let one = false;
 
-				// There can be either one, or three type detection functions
+				// Won't be a function if set using the API, but legacy options
+				// might not. To be removed in v4.
 				if (typeof typeDetect === 'function') {
 					allOf = typeDetect;
 				}
@@ -416,13 +417,19 @@ export function columnTypes(settings: Context, originalTypes: string = '') {
 			_columnAutoClass(settings.footer, i, autoClass);
 		}
 
-		var renderer = ext.type.render[col.type];
+		var typeRenderer = ext.type.render[col.type];
+		var autoRenderer = ext.type.autoRender[col.type];
 
 		// This can only happen once! There is no way to remove
 		// a renderer. After the first time the renderer has
 		// already been set so createTr will run the renderer itself.
-		if (renderer && !col.renderer) {
-			col.renderer = util.get(renderer);
+		if (typeRenderer && !col.renderer) {
+			col.renderer = util.get(typeRenderer);
+
+			_columnAutoRender(settings, i);
+		}
+		else if (settings.autoRender && autoRenderer && !col.render) {
+			col.renderer = util.get(autoRenderer);
 
 			_columnAutoRender(settings, i);
 		}

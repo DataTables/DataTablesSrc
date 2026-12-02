@@ -1,10 +1,10 @@
+import { store } from '../dataTypes';
 import { features, legacy as featuresLegacy } from '../features/register';
 import { Context } from '../model/settings';
 import { check } from '../util/version';
 import classes from './classes';
 import pager from './paging';
 import * as renderers from './renderer';
-import { store } from './types';
 
 export interface ExtOrder {
 	[name: string]:

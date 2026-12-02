@@ -4,7 +4,9 @@
 <css lib="datatables" />
 <js lib="datatables">
 <![CDATA[
-new DataTable('#example');
+new DataTable('#example', {
+	autoRender: true
+});
 ]]>
 </js>
 

@@ -1,13 +1,11 @@
 import { BrowserInfo } from '../core/compat';
+import { DataTypeDetect, register as registerType } from '../dataTypes';
+import { BooleanRenderer } from '../dataTypes/boolean';
+import { datetime, DateTimeRenderer } from '../dataTypes/datetime';
+import { NumberRenderer } from '../dataTypes/number';
+import { TextRenderer } from '../dataTypes/text';
 import Dom from '../dom';
 import ext from '../ext';
-import {
-	datetime,
-	DateTimeRenderer,
-	NumberRenderer,
-	TextRenderer
-} from '../ext/helpers';
-import { DataTypeDetect, register as registerType } from '../ext/types';
 import registerFeature from '../features';
 import model from '../model';
 import ColumnContext from '../model/columns/settings';
@@ -2751,6 +2749,11 @@ export interface DataTablesStaticExtButtons {
 }
 
 export interface DataTablesStaticRender {
+	/**
+	 * Display a boolean value
+	 */
+	boolean(): BooleanRenderer;
+
 	/**
 	 * Format an ISO8061 date in auto locale detected format
 	 */

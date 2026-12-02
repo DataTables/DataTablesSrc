@@ -22,9 +22,9 @@ export declare const DataTable: typeof _DataTable;
 export * from '../dist/api/interface';
 
 // Aliased import / exports
+import { DataType, DataTypeDetect } from '../dist/dataTypes';
 import Dom from '../dist/dom/index';
 import { Ext, ExtButtons } from '../dist/ext';
-import { DataType, DataTypeDetect } from '../dist/ext/types';
 import {
 	Defaults as ColumnDefaults,
 	Options as ColumnOptions

@@ -24,10 +24,11 @@ import { detectHeader } from './core/draw';
 import { initialise } from './core/init';
 import { sortingClasses } from './core/order';
 import { saveState } from './core/state';
+import { register as registerType, types } from './dataTypes';
+import { datetime } from './dataTypes/datetime';
+import helpers from './dataTypes/helpers';
 import Dom from './dom';
 import ext from './ext';
-import helpers, { datetime } from './ext/helpers';
-import { register as registerType, types } from './ext/types';
 import registerFeature from './features';
 import models from './model';
 import columnDefaults from './model/columns/defaults';
@@ -36,6 +37,11 @@ import createSearch from './model/search';
 import createContext from './model/settings';
 import util from './util';
 import { AjaxOptions } from './util/ajax';
+
+import './dataTypes/boolean';
+import './dataTypes/datetime';
+import './dataTypes/number';
+import './dataTypes/text';
 
 const DataTable = function (selector: string | HTMLElement, options: Options) {
 	// Check if called with a window or jQuery object for DOM less applications

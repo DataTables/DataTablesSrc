@@ -1,17 +1,8 @@
-import { ColumnRenderFunction } from 'datatables.net';
-import DataTable from '../dataTable';
+import { register, store as typeStore } from '.';
+import { ColumnRenderFunction } from '../model/interface';
 import util from '../util';
-import { register as registerType, store as typeStore } from './types';
 
-export type DateTimeRenderer = (d: any, type: string) => ColumnRenderFunction;
-export type NumberRenderer = {
-	display: (d: unknown) => unknown;
-};
-export type TextRenderer = {
-	display: (d: any) => string;
-	filter: (d: any) => string;
-};
-export type BooleanRenderer = ColumnRenderFunction;
+export type DateTimeRenderer = (d: any, type?: string) => ColumnRenderFunction;
 
 /*
  * Public helper functions. These aren't used internally by DataTables, or
@@ -128,11 +119,14 @@ function __mlHelper(localeString: string) {
 		// to be able to identify date type columns as such, rather than as
 		// numbers in extensions. Hence the need for this.
 		if (!typeStore.order[typeName + '-pre']) {
-			registerType(typeName, {
-				detect: function (d) {
-					// The renderer will give the value to type detect as the
-					// type!
-					return d === typeName ? typeName : false;
+			register(typeName, {
+				detect: {
+					allOf: function (d) {
+						// The renderer will give the value to type detect as the
+						// type!
+						return d === typeName ? typeName : false;
+					},
+					priority: 30
 				},
 				order: {
 					pre: function (d) {
@@ -149,7 +143,7 @@ function __mlHelper(localeString: string) {
 			typeStore.className[typeName] = 'dt-right';
 		}
 
-		return function (d: any, type: string) {
+		return function (d: any, type?: string) {
 			// Allow for a default value
 			if (d === null || d === undefined) {
 				if (def === '--now') {
@@ -233,34 +227,9 @@ function __mlHelper(localeString: string) {
 	};
 }
 
-var __thousands: string;
-var __decimal: string;
-
-function detectIntl() {
-	let win = DataTable.use('win');
-
-	// Based on locale, determine standard number formatting
-	// Fallback for legacy browsers is US English
-	__thousands = ',';
-	__decimal = '.';
-
-	if (win.Intl !== undefined) {
-		try {
-			var num = new Intl.NumberFormat().formatToParts(100000.1);
-
-			for (var i = 0; i < num.length; i++) {
-				if (num[i].type === 'group') {
-					__thousands = num[i].value;
-				}
-				else if (num[i].type === 'decimal') {
-					__decimal = num[i].value;
-				}
-			}
-		} catch (e) {
-			// noop
-		}
-	}
-}
+export const dateRender = __mlHelper('toLocaleDateString');
+export const dateTimeRender = __mlHelper('toLocaleString');
+export const timeRender = __mlHelper('toLocaleTimeString');
 
 /**
  * Register a date / time format for DataTables to use.
@@ -278,10 +247,13 @@ export function datetime(format: string, locale?: string) {
 	}
 
 	if (!typeStore.order[typeName]) {
-		registerType(typeName, {
-			detect: function (d) {
-				var dt = __mldObj(d, format, locale);
-				return d === '' || dt ? typeName : false;
+		register(typeName, {
+			detect: {
+				allOf: function (d) {
+					var dt = __mldObj(d, format, locale);
+					return d === '' || dt ? typeName : false;
+				},
+				priority: 31
 			},
 			order: {
 				pre: function (d) {
@@ -296,119 +268,34 @@ export function datetime(format: string, locale?: string) {
 	}
 }
 
-/**
- * Helpers for `columns.render`.
- */
-export default {
-	boolean: function (
-		t: string = '\u2713',
-		f: string = '\u2717',
-		n: string = ''
-	): BooleanRenderer {
-		return (data: any) => {
-			if (
-				data === true ||
-				data === 't' ||
-				data === 'true' ||
-				data === '1'
-			) {
-				return t;
-			}
-			else if (
-				data === false ||
-				data === 'f' ||
-				data === 'false' ||
-				data === '0'
-			) {
-				return f;
-			}
 
-			return n;
-		};
+register('date', {
+	autoRender: dateRender,
+	className: 'dt-type-date',
+	detect: {
+		allOf: function (d) {
+			// V8 tries _very_ hard to make a string passed into `Date.parse()`
+			// valid, so we need to use a regex to restrict date formats. Use a
+			// plug-in for anything other than ISO8601 style strings
+			if (d && !(d instanceof Date) && !util.regex.reDate.test(d)) {
+				return null;
+			}
+			var parsed = Date.parse(d);
+			return (parsed !== null && !isNaN(parsed)) || util.is.empty(d);
+		},
+		oneOf: function (d) {
+			// At least one entry must be a date or a string with a date
+			return (
+				d instanceof Date ||
+				(typeof d === 'string' && util.regex.reDate.test(d))
+			);
+		},
+		priority: 10
 	},
-
-	date: __mlHelper('toLocaleDateString'),
-	datetime: __mlHelper('toLocaleString'),
-	time: __mlHelper('toLocaleTimeString'),
-
-	number: function (
-		thousands?: string | null,
-		decimal?: string | null,
-		precision?: number,
-		prefix?: string,
-		postfix?: string
-	): NumberRenderer {
-		if (!__thousands && !__decimal) {
-			detectIntl();
+	order: {
+		pre: function (d) {
+			var ts = Date.parse(d);
+			return isNaN(ts) ? -Infinity : ts;
 		}
-
-		// Auto locale detection
-		if (thousands === null || thousands === undefined) {
-			thousands = __thousands;
-		}
-
-		if (decimal === null || decimal === undefined) {
-			decimal = __decimal;
-		}
-
-		return {
-			display: function (d: unknown) {
-				if (typeof d !== 'number' && typeof d !== 'string') {
-					return d;
-				}
-
-				if (d === '' || d === null) {
-					return d;
-				}
-
-				var flo: any = typeof d === 'number' ? d : parseFloat(d);
-				var negative = flo < 0 ? '-' : '';
-				var abs = Math.abs(flo);
-
-				// Scientific notation for large and small numbers
-				if (abs >= 100000000000 || (abs < 0.0001 && abs !== 0)) {
-					var exp = flo.toExponential(precision).split(/e\+?/);
-					return exp[0] + ' x 10<sup>' + exp[1] + '</sup>';
-				}
-
-				// If NaN then there isn't much formatting that we can do - just
-				// return immediately, escaping any HTML (this was supposed to
-				// be a number after all)
-				if (isNaN(flo)) {
-					return util.escapeHtml(d);
-				}
-
-				flo = flo.toFixed(precision);
-
-				var absPart = Math.abs(flo);
-				var intPart = Math.abs(parseInt(flo, 10));
-				var floatPart = precision
-					? decimal +
-					  (absPart - intPart).toFixed(precision).substring(2)
-					: '';
-
-				// If zero, then can't have a negative prefix
-				if (intPart === 0 && parseFloat(floatPart) === 0) {
-					negative = '';
-				}
-
-				return (
-					negative +
-					(prefix || '') +
-					intPart
-						.toString()
-						.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) +
-					floatPart +
-					(postfix || '')
-				);
-			}
-		};
-	},
-
-	text: function (): TextRenderer {
-		return {
-			display: util.escapeHtml,
-			filter: util.escapeHtml
-		};
 	}
-};
+});
