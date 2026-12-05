@@ -1,4 +1,5 @@
 import {defineConfig} from 'eslint/config';
+import {fileURLToPath} from 'node:url';
 import globals from 'globals';
 import compat from 'eslint-plugin-compat';
 import eslint from '@eslint/js';
@@ -30,8 +31,7 @@ export default defineConfig([
 			],
 
 			'no-shadow': 'error',
-			'prefer-const': 'off',
-			'@typescript-eslint/no-unsafe-call': 'warn'
+			'prefer-const': 'off'
 
 			// Todo
 			// 'no-global-assign': 'off',
@@ -49,6 +49,18 @@ export default defineConfig([
 			// 		caughtErrors: 'none'
 			// 	}
 			// ],
+		}
+	},
+	{
+		files: ['js/**/*.ts'],
+		languageOptions: {
+			parserOptions: {
+				projectService: true,
+				tsconfigRootDir: fileURLToPath(new URL('.', import.meta.url))
+			}
+		},
+		rules: {
+			'@typescript-eslint/no-unsafe-call': 'warn'
 		}
 	}
 ]);
