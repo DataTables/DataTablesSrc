@@ -26,6 +26,7 @@ export function buildAjax(
 	fn: (json: JSON) => void
 ) {
 	var ajaxData;
+	var requestDraw = settings.drawCount;
 	var ajaxConfig = settings.ajax;
 	var instance = settings.instance;
 	var callback = function (json: JSON) {
@@ -92,6 +93,10 @@ export function buildAjax(
 		cache: false,
 		type: settings.serverMethod,
 		error: function (xhr, error) {
+			if (requestDraw === settings.drawCount) {
+				settings.doingDraw = false;
+			}
+
 			var ret = callbackFire(
 				settings,
 				null,
