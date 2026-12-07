@@ -12,6 +12,7 @@ Using [TypeScript definitions](https://www.typescriptlang.org/docs/handbook/2/ty
 
 ```js
 interface DataTable.Type {
+	autoRender?: (data: any, type: string, row: any) => string | number | Node;
 	className?: string;
 	detect: (data: any) => (boolean | null) | {
 		oneOf: (data: any) => boolean,
@@ -33,9 +34,15 @@ interface DataTable.Type {
 
 The following properties are available for the data type objects:
 
+### autoRender
+
+This property is available from DataTables 3.3 onwards, and is used as a column rendering function (`-init columns.render`) when the data for a column is detected as the given type and `-init autoRender` is enabled. The function takes exactly the same properties as the `render` property and the built in data types share their `autoRender` function with the [built in rendering functions](https://datatables.net/manual/core/data/renderers).
+
+
 ### className
 
 The class name property is used to automatically assign a class to columns matching this data type. That might be used for stylistic changes or typography. For example the built in `num` data type uses `dt-right` as the class name to align numeric data to the right.
+
 
 ### detect
 
@@ -85,6 +92,7 @@ function (data) {
 }
 ```
 
+
 ### render
 
 The rendering function can be used to transform data into different forms for different orthogonal actions, but is specifically of use for display formatting. A function defined here will be automatically applied for a data type _if_ a rendering function hasn't already been given for the column (`-init columns.render`).
@@ -97,6 +105,7 @@ The following two commands assign the built in renderers to the `date` and `num`
 DataTable.type('date', 'render', DataTable.render.date());
 DataTable.type('num', 'render', DataTable.render.number());
 ```
+
 
 ### search
 

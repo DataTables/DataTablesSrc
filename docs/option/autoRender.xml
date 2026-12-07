@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<dt-option group="feature">
+	<name>autoRender</name>
+	<summary>Enable auto rendering of data</summary>
+	<since>3.3</since>
+
+	<type type="boolean" />
+	<default>
+		`false` - do not perform automatic rendering of data.
+	</default>
+
+	<description>
+		DataTables performs automatic type detection on the data that it ingests for display. This is done to determine how the data should be ordered and searched, but it can also be used to have the data formatted for presentation to the end user.
+
+		When data is loaded from a JSON data source (typically an Ajax call, but local data from Vue and React sources are also relevant), the data given to the table is normally "raw" - i.e. unformatted, leaving the formatting display until the last moment. This has a number of advantages, including being able to format the data according to the end user's locale. Consider for example an ISO8601 date - most end users would not expect to see YYYY-MM-DD, but equally the format can [change by region](https://en.wikipedia.org/wiki/List_of_date_formats_by_country). What you really want is to have the data formatted in a way that the end user expects to see it - that is exactly what this feature of DataTables can do!
+
+		When enabled, DataTables will perform automatic rendering of the following data types:
+
+		* Booleans
+		* Date and times
+		* Numbers
+
+		This is done with the [built in rendering functions](https://datatables.net/manual/core/data/renderers) when the data type is matched.
+
+		It is worth noting that if a column is given a specific rendering function with `-init columns.render`, the automatic rendering will not be applied - it is used only on raw data and when there is no other existing renderer.
+	</description>
+
+	<example title="Set a caption for the table"><![CDATA[
+new DataTable('#myTable', {
+	ajax: '/api/data',
+	autoRender: true
+});
+]]></example>
+
+	<related>-type DataTable.Type()</related>
+	<related>-init columns.type</related>
+	<related>-init typeDetect</related>
+</dt-option>

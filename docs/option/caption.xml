@@ -18,7 +18,7 @@
 	</description>
 
 	<example title="Set a caption for the table"><![CDATA[
-$('#myTable').DataTable({
+new DataTable('#myTable', {
 	caption: 'Table 1: Pupil averages'
 });
 ]]></example>
