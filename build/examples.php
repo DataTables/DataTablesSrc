@@ -1067,7 +1067,8 @@ function json_files ( $out_dir )
 			'salary'     => '$'.number_format($json[$i]['salary']),
 			'start_date' => $json[$i]['start_date'],
 			'office'     => $json[$i]['office'],
-			'extn'        => $json[$i]['extn']
+			'extn'       => $json[$i]['extn'],
+			'leaver'     => $json[$i]['leaver']
 		];
 	}
 
@@ -1114,10 +1115,11 @@ function json_files ( $out_dir )
 		$out[] = [
 			'name' => $json[$i]['first_name'].' '.$json[$i]['last_name'],
 			'position'   => $json[$i]['position'],
-			'salary'     => $json[$i]['salary'],
+			'salary'     => intval($json[$i]['salary']),
 			'start_date' => $json[$i]['start_date'],
 			'office'     => $country,
-			'extn'       => $json[$i]['extn']
+			'extn'       => $json[$i]['extn'],
+			'leaver'     => $json[$i]['leaver']
 		];
 	}
 

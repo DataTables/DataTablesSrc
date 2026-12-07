@@ -10,7 +10,8 @@
         "start_date": "2011-04-25",
         "extn": "5421",
         "email": "t.nixon@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": false
     },
     {
         "id": "2",
@@ -23,7 +24,8 @@
         "start_date": "2011-07-25",
         "extn": "8422",
         "email": "g.winters@datatables.net",
-        "office": "Tokyo"
+        "office": "Tokyo",
+        "leaver": true
     },
     {
         "id": "3",
@@ -36,7 +38,8 @@
         "start_date": "2009-01-12",
         "extn": "1562",
         "email": "a.cox@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "4",
@@ -49,7 +52,8 @@
         "start_date": "2012-03-29",
         "extn": "6224",
         "email": "c.kelly@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": false
     },
     {
         "id": "5",
@@ -62,7 +66,8 @@
         "start_date": "2008-11-28",
         "extn": "5407",
         "email": "a.satou@datatables.net",
-        "office": "Tokyo"
+        "office": "Tokyo",
+        "leaver": true
     },
     {
         "id": "6",
@@ -75,7 +80,8 @@
         "start_date": "2012-12-02",
         "extn": "4804",
         "email": "b.williamson@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": true
     },
     {
         "id": "7",
@@ -88,7 +94,8 @@
         "start_date": "2012-08-06",
         "extn": "9608",
         "email": "h.chandler@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "8",
@@ -101,7 +108,8 @@
         "start_date": "2010-10-14",
         "extn": "6200",
         "email": "r.davidson@datatables.net",
-        "office": "Tokyo"
+        "office": "Tokyo",
+        "leaver": false
     },
     {
         "id": "9",
@@ -114,7 +122,8 @@
         "start_date": "2009-09-15",
         "extn": "2360",
         "email": "c.hurst@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "10",
@@ -127,7 +136,8 @@
         "start_date": "2008-12-13",
         "extn": "1667",
         "email": "s.frost@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": true
     },
     {
         "id": "11",
@@ -140,7 +150,8 @@
         "start_date": "2008-12-19",
         "extn": "3814",
         "email": "j.gaines@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "12",
@@ -153,7 +164,8 @@
         "start_date": "2013-03-03",
         "extn": "9497",
         "email": "q.flynn@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": false
     },
     {
         "id": "13",
@@ -166,7 +178,8 @@
         "start_date": "2008-10-16",
         "extn": "6741",
         "email": "c.marshall@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "14",
@@ -179,7 +192,8 @@
         "start_date": "2012-12-18",
         "extn": "3597",
         "email": "h.kennedy@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": true
     },
     {
         "id": "15",
@@ -192,7 +206,8 @@
         "start_date": "2010-03-17",
         "extn": "1965",
         "email": "t.fitzpatrick@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "16",
@@ -205,7 +220,8 @@
         "start_date": "2012-11-27",
         "extn": "1581",
         "email": "m.silva@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "17",
@@ -218,7 +234,8 @@
         "start_date": "2010-06-09",
         "extn": "3059",
         "email": "p.byrd@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": false
     },
     {
         "id": "18",
@@ -231,7 +248,8 @@
         "start_date": "2009-04-10",
         "extn": "1721",
         "email": "g.little@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": true
     },
     {
         "id": "19",
@@ -244,7 +262,8 @@
         "start_date": "2012-10-13",
         "extn": "2558",
         "email": "b.greer@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "20",
@@ -257,7 +276,8 @@
         "start_date": "2012-09-26",
         "extn": "2290",
         "email": "d.rios@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": false
     },
     {
         "id": "21",
@@ -270,7 +290,8 @@
         "start_date": "2011-09-03",
         "extn": "1937",
         "email": "j.caldwell@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": true
     },
     {
         "id": "22",
@@ -283,7 +304,8 @@
         "start_date": "2009-06-25",
         "extn": "6154",
         "email": "y.berry@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": false
     },
     {
         "id": "23",
@@ -296,7 +318,8 @@
         "start_date": "2011-12-12",
         "extn": "8330",
         "email": "c.vance@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": true
     },
     {
         "id": "24",
@@ -309,7 +332,8 @@
         "start_date": "2010-09-20",
         "extn": "3023",
         "email": "d.wilder@datatables.net",
-        "office": "Sydney"
+        "office": "Sydney",
+        "leaver": true
     },
     {
         "id": "25",
@@ -322,7 +346,8 @@
         "start_date": "2009-10-09",
         "extn": "5797",
         "email": "a.ramos@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "26",
@@ -335,7 +360,8 @@
         "start_date": "2010-12-22",
         "extn": "8822",
         "email": "g.joyce@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": false
     },
     {
         "id": "27",
@@ -348,7 +374,8 @@
         "start_date": "2010-11-14",
         "extn": "9239",
         "email": "j.chang@datatables.net",
-        "office": "Singapore"
+        "office": "Singapore",
+        "leaver": false
     },
     {
         "id": "28",
@@ -361,7 +388,8 @@
         "start_date": "2011-06-07",
         "extn": "1314",
         "email": "b.wagner@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "29",
@@ -374,7 +402,8 @@
         "start_date": "2010-03-11",
         "extn": "2947",
         "email": "f.green@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "30",
@@ -387,7 +416,8 @@
         "start_date": "2011-08-14",
         "extn": "8899",
         "email": "s.itou@datatables.net",
-        "office": "Tokyo"
+        "office": "Tokyo",
+        "leaver": true
     },
     {
         "id": "31",
@@ -400,7 +430,8 @@
         "start_date": "2011-06-02",
         "extn": "2769",
         "email": "m.house@datatables.net",
-        "office": "Sydney"
+        "office": "Sydney",
+        "leaver": false
     },
     {
         "id": "32",
@@ -413,7 +444,8 @@
         "start_date": "2009-10-22",
         "extn": "6832",
         "email": "s.burks@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "33",
@@ -426,7 +458,8 @@
         "start_date": "2011-05-07",
         "extn": "3606",
         "email": "p.bartlett@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "34",
@@ -439,7 +472,8 @@
         "start_date": "2008-10-26",
         "extn": "2860",
         "email": "g.cortez@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "35",
@@ -452,7 +486,8 @@
         "start_date": "2011-03-09",
         "extn": "8240",
         "email": "m.mccray@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": false
     },
     {
         "id": "36",
@@ -465,7 +500,8 @@
         "start_date": "2009-12-09",
         "extn": "5384",
         "email": "u.butler@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": true
     },
     {
         "id": "37",
@@ -478,7 +514,8 @@
         "start_date": "2008-12-16",
         "extn": "7031",
         "email": "h.hatfield@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "38",
@@ -491,7 +528,8 @@
         "start_date": "2010-02-12",
         "extn": "6318",
         "email": "h.fuentes@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "39",
@@ -504,7 +542,8 @@
         "start_date": "2009-02-14",
         "extn": "9422",
         "email": "v.harrell@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "40",
@@ -517,7 +556,8 @@
         "start_date": "2008-12-11",
         "extn": "7580",
         "email": "t.mooney@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": true
     },
     {
         "id": "41",
@@ -530,7 +570,8 @@
         "start_date": "2008-09-26",
         "extn": "1042",
         "email": "j.bradshaw@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": false
     },
     {
         "id": "42",
@@ -543,7 +584,8 @@
         "start_date": "2011-02-03",
         "extn": "2120",
         "email": "o.liang@datatables.net",
-        "office": "Singapore"
+        "office": "Singapore",
+        "leaver": true
     },
     {
         "id": "43",
@@ -556,7 +598,8 @@
         "start_date": "2011-05-03",
         "extn": "6222",
         "email": "b.nash@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "44",
@@ -569,7 +612,8 @@
         "start_date": "2009-08-19",
         "extn": "9383",
         "email": "s.yamamoto@datatables.net",
-        "office": "Tokyo"
+        "office": "Tokyo",
+        "leaver": false
     },
     {
         "id": "45",
@@ -582,7 +626,8 @@
         "start_date": "2013-08-11",
         "extn": "8327",
         "email": "t.walton@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": true
     },
     {
         "id": "46",
@@ -595,7 +640,8 @@
         "start_date": "2009-07-07",
         "extn": "2927",
         "email": "f.camacho@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": true
     },
     {
         "id": "47",
@@ -608,7 +654,8 @@
         "start_date": "2012-04-09",
         "extn": "8352",
         "email": "s.baldwin@datatables.net",
-        "office": "Singapore"
+        "office": "Singapore",
+        "leaver": false
     },
     {
         "id": "48",
@@ -621,7 +668,8 @@
         "start_date": "2010-01-04",
         "extn": "7439",
         "email": "z.frank@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": false
     },
     {
         "id": "49",
@@ -634,7 +682,8 @@
         "start_date": "2012-06-01",
         "extn": "4389",
         "email": "z.serrano@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "50",
@@ -647,7 +696,8 @@
         "start_date": "2013-02-01",
         "extn": "3431",
         "email": "j.acosta@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": true
     },
     {
         "id": "51",
@@ -660,7 +710,8 @@
         "start_date": "2011-12-06",
         "extn": "3990",
         "email": "c.stevens@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": false
     },
     {
         "id": "52",
@@ -673,7 +724,8 @@
         "start_date": "2011-03-21",
         "extn": "1016",
         "email": "h.butler@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": true
     },
     {
         "id": "53",
@@ -686,7 +738,8 @@
         "start_date": "2009-02-27",
         "extn": "6733",
         "email": "l.greer@datatables.net",
-        "office": "London"
+        "office": "London",
+        "leaver": false
     },
     {
         "id": "54",
@@ -699,7 +752,8 @@
         "start_date": "2010-07-14",
         "extn": "8196",
         "email": "j.alexander@datatables.net",
-        "office": "San Francisco"
+        "office": "San Francisco",
+        "leaver": false
     },
     {
         "id": "55",
@@ -712,7 +766,8 @@
         "start_date": "2008-11-13",
         "extn": "6373",
         "email": "s.decker@datatables.net",
-        "office": "Edinburgh"
+        "office": "Edinburgh",
+        "leaver": false
     },
     {
         "id": "56",
@@ -725,7 +780,8 @@
         "start_date": "2011-06-27",
         "extn": "5384",
         "email": "m.bruce@datatables.net",
-        "office": "Singapore"
+        "office": "Singapore",
+        "leaver": true
     },
     {
         "id": "57",
@@ -738,6 +794,7 @@
         "start_date": "2011-01-25",
         "extn": "4226",
         "email": "d.snider@datatables.net",
-        "office": "New York"
+        "office": "New York",
+        "leaver": false
     }
 ]
