@@ -4,7 +4,9 @@ export interface DomEvent extends Event {
 	delegateTarget: Element;
 	relatedTarget: Element;
 	result: any;
+	_propagationStopper?: EventTarget;
 	_args: unknown[];
+	_originalStopPropagation: () => void;
 }
 
 export interface WrappedHandler extends EventListener {

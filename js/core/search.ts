@@ -1,5 +1,4 @@
 import { arrayApply, callbackFire, dataSource, log } from '../api/support';
-import Dom from '../dom';
 import ext from '../ext/index';
 import { SearchInput, SearchObject, SearchOptions } from '../model/search';
 import { Context } from '../model/settings';
@@ -10,8 +9,10 @@ import { getCellData } from './data';
 let __filter_div: HTMLDivElement;
 let __filter_div_textContent: boolean;
 
-function createFilterDiv () {
-	__filter_div = Dom.c('div').get(0);
+function createFilterDiv() {
+	__filter_div = document.implementation
+		.createHTMLDocument('')
+		.createElement('div');
 	__filter_div_textContent = __filter_div.textContent !== undefined;
 }
 
@@ -39,9 +40,12 @@ export function filterComplete(settings: Context) {
 
 		// Fixed (named) filters next
 		util.object.each(settings.searchesFixed, function (columns) {
-			util.object.each(settings.searchesFixed[columns], function (name, s) {
-				filter(settings.display, settings, s.search, s);
-			});
+			util.object.each(
+				settings.searchesFixed[columns],
+				function (name, s) {
+					filter(settings.display, settings, s.search, s);
+				}
+			);
 		});
 
 		// And finally legacy global filtering
@@ -254,8 +258,7 @@ function filterCreateSearch(
 
 	try {
 		return new RegExp(search, options.caseInsensitive ? 'i' : '');
-	}
-	catch (e) {
+	} catch (e) {
 		log(null, 1, 'Invalid regular expression for search: ' + search);
 	}
 

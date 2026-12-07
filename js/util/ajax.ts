@@ -5,6 +5,8 @@ import * as object from './object';
 export type HttpMethod =
 	| 'get'
 	| 'GET'
+	| 'query'
+	| 'QUERY'
 	| 'post'
 	| 'POST'
 	| 'put'

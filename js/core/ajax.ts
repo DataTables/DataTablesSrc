@@ -109,6 +109,9 @@ export function buildAjax(
 				}
 			}
 
+			// Can't draw if we are in this error handler, so we clear the flag.
+			settings.doingDraw = false;
+
 			processingDisplay(settings, false);
 		}
 	} as AjaxOptions;
