@@ -36,6 +36,11 @@ export interface Defaults {
 	ajax: null | string | DtAjaxOptions | AjaxFunction;
 
 	/**
+	 * Enable automatic rendering for detected data types
+	 */
+	autoRender: boolean;
+
+	/**
 	 * Feature control DataTables' smart column width handling.
 	 */
 	autoWidth: boolean;
@@ -565,6 +570,7 @@ export interface OptionsLanguage extends DeepPartial<Language> {}
  */
 const defaults: Defaults = {
 	ajax: null,
+	autoRender: false,
 	autoWidth: true,
 	caption: '',
 	classes: {},

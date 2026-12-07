@@ -1,12 +1,11 @@
 import { filterString, register } from '.';
-import DataTable from '../dataTable';
 import util from '../util';
 
 var __thousands: string;
 var __decimal: string;
 
 function detectIntl() {
-	let win = DataTable.use('win');
+	let win = util.external('win');
 
 	// Based on locale, determine standard number formatting
 	// Fallback for legacy browsers is US English
@@ -214,7 +213,7 @@ register('num-fmt', {
 });
 
 register('num', {
-	autoRender: numberRender,
+	autoRender: numberRender(),
 	className: 'dt-type-numeric',
 	detect: {
 		allOf: function (d, settings) {

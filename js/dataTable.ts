@@ -233,6 +233,7 @@ const DataTable = function (selector: string | HTMLElement, options: Options) {
 		]);
 		map(settings, config, [
 			'ajax',
+			'autoRender',
 			'formatNumber',
 			'serverMethod',
 			'order',

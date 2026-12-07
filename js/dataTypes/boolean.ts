@@ -27,7 +27,7 @@ export function booleanRender(
 }
 
 register('bool', {
-	autoRender: booleanRender,
+	autoRender: booleanRender(),
 	className: 'dt-type-boolean',
 	detect: {
 		allOf: function (d, settings) {

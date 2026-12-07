@@ -270,7 +270,7 @@ export function datetime(format: string, locale?: string) {
 
 
 register('date', {
-	autoRender: dateRender,
+	autoRender: dateRender(),
 	className: 'dt-type-date',
 	detect: {
 		allOf: function (d) {

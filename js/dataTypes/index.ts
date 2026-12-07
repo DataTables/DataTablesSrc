@@ -1,7 +1,7 @@
 import ColumnModel from '../model/columns/settings';
+import { ColumnRender } from '../model/interface';
 import { Context } from '../model/settings';
 import util from '../util';
-import { GetFunction } from '../util/types';
 
 /**
  * DataTables has a number of built in data types that it can automatically
@@ -57,11 +57,11 @@ type DataTypeOrder = {
 type DataTypeSearchFn = (input: any) => any;
 
 export interface DataType {
-	autoRender: GetFunction | null;
+	autoRender: ColumnRender | null;
 	className: string;
 	detect: DataTypeDetect;
 	order: DataTypeOrder;
-	render: GetFunction;
+	render: ColumnRender;
 	search: DataTypeSearchFn;
 }
 
@@ -117,6 +117,11 @@ export function filterString(stripHtml: boolean, normalize: boolean) {
 
 // Get / set type
 export function register(name: string): DataType;
+export function register(
+	name: string,
+	prop: 'autoRender',
+	render: any
+): void;
 export function register(
 	name: string,
 	prop: 'className',
