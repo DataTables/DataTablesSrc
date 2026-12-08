@@ -381,6 +381,11 @@ class DT_Example
 				else if ( $type === 'data' )  { return $row['last']; }
 				break;
 
+			case 'leaver':
+				if      ( $type === 'title' ) { return 'Leaver'; }
+				else if ( $type === 'data' )  { return $row['leaver']; }
+				break;
+
 			default:
 				throw new Exception("Unknown column: ".$name, 1);
 				break;
@@ -839,6 +844,13 @@ DT_Example::$tables['sequence-reorder-column'] = array(
 
 DT_Example::$tables['ajax'] = array(
 	'columns' => array( 'name', 'position', 'office', 'extn', 'start_date', 'salary' ),
+	'header'  => true,
+	'footer'  => true,
+	'body'    => false
+);
+
+DT_Example::$tables['ajax-boolean'] = array(
+	'columns' => array( 'name', 'position', 'office', 'start_date', 'salary', 'leaver' ),
 	'header'  => true,
 	'footer'  => true,
 	'body'    => false

@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<dt-example table-type="html" order="2">
+<dt-example table-type="ajax-boolean" order="2">
 
 <css lib="datatables" />
 <js lib="datatables">
 <![CDATA[
 new DataTable('#example', {
-	autoRender: true
+	ajax: '../ajax/data/objects_salary.txt',
+	autoRender: true,
+	columns: [
+		{data: 'name'},
+		{data: 'position'},
+		{data: 'office'},
+		{data: 'start_date'},
+		{data: 'salary'},
+		{data: 'leaver'},
+	]
 });
 ]]>
 </js>
@@ -20,7 +29,9 @@ Formatting data must also take into account localisation so the data is displaye
 
 DataTables has a number of built in data types that it can detect and modify to display to be easier to use for the end user to understand. You can specify the [rendering functions](https://datatables.net/manual/core/data/renderers) to use, but DataTables can also automatically display common data in a locale specific format for the end user by enabling the `-init autoRender` option.
 
-With this option enabled columns with ISO8601 dates, plain numbers and boolean values will automatically be rendered for the end user.
+With this option enabled columns with ISO8601 dates, plain numbers and boolean values will automatically be rendered for the end user, as is the case in the final three columns in this table.
+
+Additionally, this example makes use of Ajax sourced JSON data. For more details on using Ajax data with DataTables, please see [the manual](https://datatables.net/manual/core/ajax) and [Ajax examples](../ajax/).
 
 ]]></info>
 
