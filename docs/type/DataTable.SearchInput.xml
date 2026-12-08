@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<dt-type>
+	<name>DataTable.SearchInput</name>
+	<summary>DataTables search terms</summary>
+
+	<description>
+	<![CDATA[
+
+< `DataTable.SearchInput` is a type only. It defines an object's structure and, if you are using TypeScript, is available for import from the `datatables.net` module.
+
+DataTables has a range of configuration options and API methods that can be used for searching the data in a table (e.g. `-api search()`, `-api column().search()` and [more](https://datatables.net/manual/core/search)). The search term that DataTables accepts is unified across these interfaces to make interacting with the software easier for you, the developers using DataTables.
+
+This page provides details on the acceptable values where an option of API denotes that it will accept a `-type DataTable.SearchInput` type.
+
+Using [TypeScript definitions](https://www.typescriptlang.org/docs/handbook/2/type-declarations.html), the search input type is defined as:
+
+```js
+type SearchInput<T = any> =
+	| string
+	| RegExp
+	| ((
+			data: string | null,
+			rowData: T,
+			rowIdx: number,
+			columnIdx: number[] | number | void
+	  ) => boolean);
+```
+
+Please note that these values effect the behaviour of DataTables search on the client-side. If you have server-side processing (`-init serverSide`) the search configuration is entirely the responsibility of the server-side script.
+
+
+
+## Values
+
+The following values can be given where a `-type DataTable.SearchInput` data type can be used:
+
+
+### String
+
+When a string value is used, it is passed directly to DataTables' search engine for processing. Please note that a `-type DataTable.SearchOptions` object can be used alongside a string search term (e.g. as the second parameter to `-api search()`) to effect how DataTable's search engine processes the string. Please see `-type DataTable.SearchOptions` for the full details.
+
+A few examples showing string based search are shown below:
+
+```js
+const table = new DataTable('#myTable', {
+	// ... config options
+});
+
+// Simple smart search (per the defaults of SearchOptions)
+table.search('Airi Tokyo').draw();
+
+// String search with smart search disabled
+table
+	.search('Bruno Nash', {
+		smart: false
+	})
+	.draw();
+
+// Column specific string search
+table.column(0).search('Fiona').draw();
+```
+
+
+### Regular Expression
+
+If you wish to perform a regular expression search, you can do so by providing `-type DataTable.SearchInput` as a [JavaScript `RegExp` object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp). This can be particularly useful when you have complex data and you wish to implement your own smart searching for the end user.
+
+```js
+const table = new DataTable('#myTable', {
+	// ... config options
+});
+
+// Simple regular expression search
+table.search(/Ai../).draw();
+
+// Regular expression search with a regex modifier (case insensitive)
+table.search(/EdInBuRgH/i).draw();
+
+// Column regular expression search for IPv4 addresses
+table
+	.column(0)
+	.search(/^(?:(?:25[0-5]|2[0-4]\d|[01]?\d{1,2})\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d{1,2})$
+/)
+	.draw();
+```
+
+Additionally, when using regular expressions, you should validate the regular expression, as invalid expressions will throw an error when used. When accepting end user input, `-api DataTable.util.escapeRegex()` can be used to escape special characters.
+
+Furthermore, when using regular expressions it is important to note that the data that matching is performed on is that provided by the `filter` [orthogonal data type](https://datatables.net/manual/core/data/orthogonal-data), which will also be normalised by the `-api DataTable.util.diacritics()` method.
+
+If your data contains diacritic characters, you will likely wish to normalise the end user search input using `-api DataTable.util.diacritics()` - e.g.:
+
+```js
+let pattern = DataTable.util.escapeRegex(
+	DataTable.util.diacritics(input)
+);
+
+table.column(0).search(new RegExp(pattern, 'i')).draw();
+```
+
+
+### Function
+
+TODO
+
+
+	]]>
+	</description>
+</dt-type>
