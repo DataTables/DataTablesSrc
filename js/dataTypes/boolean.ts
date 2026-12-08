@@ -21,7 +21,7 @@ export function booleanRender(
 	n: string = ''
 ): BooleanRenderer {
 	return (data: any, type: string) => {
-		if (type === 'display') {
+		if (type === 'display' || type === 'filter') {
 			if (isTruthy(data)) {
 				return t;
 			}
