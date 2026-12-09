@@ -101,7 +101,46 @@ table.column(0).search(new RegExp(pattern, 'i')).draw();
 
 ### Function
 
-TODO
+Giving a function as a search term unlocks the full power of JavaScript for your filtering as you can perform arbitrarily complex search operations on the data in your table. You do need to be a little careful here - optimise the search operation as it will be performed on every row in the table, for every search action, so you don't want it to be a long running calculation!
+
+The function option will typically be used with your own search inputs (a text input, or perhaps buttons or a dropdown list), and the value should be cached (rather than needing a DOM read for every row).
+
+The search function is called once for each row in the table, and will be given the following parameters:
+
+1. The search string of data from all searchable columns in the column set
+  * For the global search (`-api search()`) this is the `filter` data for all searchable columns in the row, double space separated.
+  * For an individual column (`-api column().search()`) it is just the search term for the cell.
+  * For grouped column searches (`-api columns().search()`) it matches the global search, but limited to the selected columns only.
+2. Row original data object
+3. Row's data index
+4. Column index(es)
+  * For the global search (`-api search()`) this is an array that includes all searchable column indexes.
+  * For grouped column searches (`-api columns().search()`) it is also an array for the includes searchable column indexes that have been selected.
+  * For an individual column (`-api column().search()`) it is the column index only (a `number`, not an array).
+
+A boolean value should be returned: `true` to keep the row, `false` to filter it out.
+
+Note that DataTables' search is cumulative, so if there are multiple search terms, if the first removes a row from the display data set, the following search operations in the same draw will not also need to process the row.
+
+```js
+const table = new DataTable('#myTable', {
+	// ... config options
+});
+
+// Basic search from a selected input element
+const input = DataTable.Dom
+	.s('#myInput')
+	.on('keyup', function () {
+		const val = this.value;
+
+		table.search((search, original, row, columns) => {
+			if (search.includes(val)) {
+				return true;
+			}
+			return false;
+		});
+	});
+```
 
 
 	]]>

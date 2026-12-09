@@ -19,16 +19,8 @@
 		<description>
 			Set the search term to use for the selected columns, with configuration options. Call `-api draw()` to update the table's view once the search term has been setup.
 		</description>
-		<parameter type="string|RegExp|function" name="input">
-			Search to apply to the column.
-			
-			As of DataTables 2, this parameter can be given as a regular expression or a function as well as the original string option.
-			
-			If working with a regular expression, the data given is the search data for the cells in column in question.
-			
-			In the case of a function the function is called for each row with two parameters which are passed in; the first is the search data for the cell in the row/column being search, and the second is the row's original data object. A boolean value should be returned: `true` to keep the row, `false` to filter it out.
-
-			Note that if a regex or function is provided for this parameter, the following parameters are ignored.
+		<parameter type="DataTable.SearchInput" name="input">
+			Search term to apply to the table. Typically this is a string, but a regular expression or a function can also be provided. Please see `-type DataTable.SearchInput` for details.
 		</parameter>
 		<parameter type="DataTable.SearchOptions" name="options">
 			Configuration options for how the search will be performed. See `-type DataTable.SearchOptions` for a description of all options. If an option is not given here, the value that it was set to for the previous search will be used.
@@ -41,8 +33,10 @@
 		<description>
 			Set the search term for the columns from the selector. Note this doesn't actually perform the search, but rather queues it up - use `-api draw()` to perform the search and display the result.
 		</description>
-		<parameter type="string|RegExp|function" name="input">
-			The search term to apply. See the `input` parameter in the signature description above for details.
+		<parameter type="DataTable.SearchInput" name="input">
+			Search term to apply to the table. Typically this is a string, but a regular expression or a function can also be provided. Please see `-type DataTable.SearchInput` for details.
+
+			Note that if a non-string value is provided here, any additional arguments will be ignored.
 		</parameter>
 		<parameter type="boolean" name="regex" default="false">
 			Treat as a regular expression (`true`) or not (default, `false`).
