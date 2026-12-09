@@ -403,68 +403,68 @@ code.multiline {
 
 :root.dark code.option {
   color: #f7d6df;
-  background-color: rgb(54.4, 54.7, 59.2);
-  border: 1px solid rgb(43.7, 45.85, 50.1);
+  background-color: rgb(21.3333333333%, 21.4509803922%, 23.2156862745%);
+  border: 1px solid rgb(17.137254902%, 17.9803921569%, 19.6470588235%);
 }
 
 :root.dark code.path {
   color: #8ccb89;
-  background-color: rgb(43.7, 53.6, 50.6);
-  border: 1px solid rgb(38.35, 45.3, 45.8);
+  background-color: rgb(17.137254902%, 21.0196078431%, 19.8431372549%);
+  border: 1px solid rgb(15.0392156863%, 17.7647058824%, 17.9607843137%);
 }
 
 :root.dark code.tag {
   color: #fff9d7;
-  background-color: rgb(55.2, 58.2, 58.4);
-  border: 1px solid rgb(44.1, 47.6, 49.7);
+  background-color: rgb(21.6470588235%, 22.8235294118%, 22.9019607843%);
+  border: 1px solid rgb(17.2941176471%, 18.6666666667%, 19.4901960784%);
 }
 
 :root.dark code.api {
   color: #c6cbe9;
-  background-color: rgb(49.5, 53.6, 60.2);
-  border: 1px solid rgb(41.25, 45.3, 50.6);
+  background-color: rgb(19.4117647059%, 21.0196078431%, 23.6078431373%);
+  border: 1px solid rgb(16.1764705882%, 17.7647058824%, 19.8431372549%);
 }
 
 :root.dark code.type {
   color: #faebfa;
-  background-color: rgb(54.7, 56.8, 61.9);
-  border: 1px solid rgb(43.85, 46.9, 51.45);
+  background-color: rgb(21.4509803922%, 22.2745098039%, 24.2745098039%);
+  border: 1px solid rgb(17.1960784314%, 18.3921568627%, 20.1764705882%);
 }
 
 :root.dark code.event {
   color: #c7edf5;
-  background-color: rgb(49.6, 57, 61.4);
-  border: 1px solid rgb(41.3, 47, 51.2);
+  background-color: rgb(19.4509803922%, 22.3529411765%, 24.0784313725%);
+  border: 1px solid rgb(16.1960784314%, 18.431372549%, 20.0784313725%);
 }
 
 :root.dark code.string {
   color: #f5eee9;
-  background-color: rgb(54.2, 57.1, 60.2);
-  border: 1px solid rgb(43.6, 47.05, 50.6);
+  background-color: rgb(21.2549019608%, 22.3921568627%, 23.6078431373%);
+  border: 1px solid rgb(17.0980392157%, 18.4509803922%, 19.8431372549%);
 }
 
 :root.dark code.field {
   color: #f9f1fc;
-  background-color: rgb(54.6, 57.4, 62.1);
-  border: 1px solid rgb(43.8, 47.2, 51.55);
+  background-color: rgb(21.4117647059%, 22.5098039216%, 24.3529411765%);
+  border: 1px solid rgb(17.1764705882%, 18.5098039216%, 20.2156862745%);
 }
 
 :root.dark code.button {
   color: #f2f7f9;
-  background-color: rgb(53.9, 58, 61.8);
-  border: 1px solid rgb(43.45, 47.5, 51.4);
+  background-color: rgb(21.137254902%, 22.7450980392%, 24.2352941176%);
+  border: 1px solid rgb(17.0392156863%, 18.6274509804%, 20.1568627451%);
 }
 
 :root.dark code.feature {
   color: #f7e2d6;
-  background-color: rgb(54.4, 55.9, 58.3);
-  border: 1px solid rgb(43.7, 46.45, 49.65);
+  background-color: rgb(21.3333333333%, 21.9215686275%, 22.862745098%);
+  border: 1px solid rgb(17.137254902%, 18.2156862745%, 19.4705882353%);
 }
 
 :root.dark code.content {
   color: #d6f7e0;
-  background-color: rgb(51.1, 58, 59.3);
-  border: 1px solid rgb(42.05, 47.5, 50.15);
+  background-color: rgb(20.0392156863%, 22.7450980392%, 23.2549019608%);
+  border: 1px solid rgb(16.4901960784%, 18.6274509804%, 19.6666666667%);
 }
 
 div.dt-demo-options {
