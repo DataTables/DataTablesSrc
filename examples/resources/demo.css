@@ -724,12 +724,20 @@ html.dark div.dt-tabs > div {
   box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
 }
 
-body.dt-example-bootstrap5 {
+html body.dt-example-bootstrap5,
+html body.dark.dt-example-bootstrap5 {
   background-color: var(--bs-body-bg);
   color: var(--bs-body-color);
 }
 
-body.dt-example-bulma {
+html body.dt-example-bootstrap6,
+html body.dark.dt-example-bootstrap6 {
+  background-color: var(--bs-bg-body);
+  color: var(--bs-fg-body);
+}
+
+html body.dt-example-bulma,
+html body.dark.dt-example-bulma {
   background-color: var(--bulma-body-background-color);
   color: var(--bulma-body-color);
 }

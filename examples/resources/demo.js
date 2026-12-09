@@ -361,10 +361,36 @@ window.dt_demo = {
 			document.head.appendChild(script);
 			dt_demo._loadNext(); // don't wait for the CSS
 		}
+		else if (item.name === 'bootstrap6') {
+			// Bootstrap 6 doesn't have a UDM, so we need to import it as a
+			// dynamic module
+			import(item.src)
+				.then(function (bootstrapModule) {
+					// Expose globally (as a UDM would have done)
+					window.bootstrap = bootstrapModule;
+
+					// Register with DataTables
+					if (window.DataTable && DataTable.use) {
+						DataTable.use(bootstrapModule, 'bootstrap');
+					}
+
+					dt_demo._loaded.js.push(item.src);
+					dt_demo._loadNext();
+				})
+				.catch(function (err) {
+					console.error('Failed to load Bootstrap 6 ESM:', err);
+				});
+		}
 		else {
+
 			var script = document.createElement('script');
 			script.src = item.src;
 			script.type = 'text/javascript';
+
+			if (item.name === 'bootstrap6') {
+				script.type = 'module';
+			}
+
 			script.onload = function () {
 				// Tailwind specific config
 				if (item.name === 'tailwindcss') {
@@ -470,10 +496,10 @@ window.dt_demo = {
 				'Styling framework',
 				optionsContainer,
 				[
-					{
-						label: 'Bootstrap 3',
-						val: 'bootstrap'
-					},
+					// {
+					// 	label: 'Bootstrap 3',
+					// 	val: 'bootstrap'
+					// },
 					{
 						label: 'Bootstrap 4',
 						val: 'bootstrap4'
@@ -481,6 +507,10 @@ window.dt_demo = {
 					{
 						label: 'Bootstrap 5',
 						val: 'bootstrap5'
+					},
+					{
+						label: 'Bootstrap 6',
+						val: 'bootstrap6'
 					},
 					{
 						label: 'Bulma',
@@ -830,6 +860,7 @@ window.dt_demo = {
 			if (
 				!styling ||
 				styling === 'bootstrap5' ||
+				styling === 'bootstrap6' ||
 				styling === 'datatables' ||
 				styling === 'bulma'
 			) {
@@ -895,6 +926,9 @@ window.dt_demo = {
 		else if (styling === 'bootstrap5') {
 			body.classAdd('dt-example-bootstrap5');
 		}
+		else if (styling === 'bootstrap6') {
+			body.classAdd('dt-example-bootstrap6');
+		}
 		else if (styling === 'foundation') {
 			body.classAdd('dt-example-foundation');
 		}
@@ -924,6 +958,9 @@ window.dt_demo = {
 		}
 		else if (styling === 'bootstrap5') {
 			return 'Bootstrap 5';
+		}
+		else if (styling === 'bootstrap6') {
+			return 'Bootstrap 6';
 		}
 		else if (styling === 'foundation') {
 			return 'Foundation';
@@ -1001,6 +1038,7 @@ window.dt_demo = {
 				break;
 
 			case 'bootstrap5':
+			case 'bootstrap6':
 				table.classAdd('table table-striped table-hover');
 				break;
 

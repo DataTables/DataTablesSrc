@@ -11,6 +11,7 @@ UGLIFY="${INCLUDE_SCRIPT_DIR}/../node_modules/.bin/uglifyjs"
 
 # CSS styling frameworks that DataTables supports
 FRAMEWORKS=(
+	'bootstrap6'
 	'bootstrap5'
 	'bootstrap4'
 	'bootstrap'
