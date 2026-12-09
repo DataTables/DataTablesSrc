@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<dt-example table-type="html" order="23" framework="bootstrap6">
+
+<css lib="datatables" />
+
+<title>Bootstrap 6</title>
+<js lib="datatables">
+<![CDATA[
+new DataTable('#example');
+]]>
+</js>
+
+<info><![CDATA[
+
+DataTables styling integrations seamlessly with the ever popular Bootstrap - now in its 6th major version. This integration is done simply by including the DataTables Bootstrap 6 files (CSS and JS) which sets the defaults required for DataTables to be initialised as normal, as shown in this example.
+
+Please note that when using Bootstrap and DataTables in an ESM environment, and you are using the Bootstrap JavaScript components (e.g. for modals in Editor, etc), you must use `-api DataTable.use()` to tell DataTables where to find the Bootstrap modules - e.g.:
+
+```js
+import * as bootstrap from 'bootstrap';
+import DataTable from 'datatables.net-bs6';
+
+// Assign Bootstrap into DataTables
+DataTable.use(bootstrap, 'bootstrap');
+
+// Initialise DataTables as normal:
+const table = new DataTable('#myTable', {
+	// ... options
+});
+```
+
+]]></info>
+
+</dt-example>

@@ -475,6 +475,7 @@ window.dt_demo = {
 			.text('\t\t\t\t' + demoHtml);
 		Dom.s('div.dt-tabs div.html').append(code);
 
+		dt_demo._highlightElement('div.info code.multiline');
 		dt_demo._tabs();
 
 		var optionsContainer = Dom.s('div.dt-demo-options');
