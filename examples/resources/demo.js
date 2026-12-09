@@ -160,10 +160,7 @@ window.dt_demo = {
 					Dom.s('div.dt-tabs div.ajax code').remove();
 					// Dom.s('div.dt-tabs div.ajax div.syntaxhighlighter').remove();
 
-					// Old IE :-|
-					try {
-						str = JSON.stringify(str, null, 2);
-					} catch (e) {}
+					str = JSON.stringify(str, null, 2);
 
 					var strArr = str.split('\n');
 
