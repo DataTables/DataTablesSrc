@@ -295,4 +295,24 @@ describe('columns.data option', function() {
 
 		expect(table.cell(0, 0).data()).toBe(7);
 	});
+
+	dt.html('empty');
+
+	it('Data as an object can have `_` has 0', function() {
+		DataTable.Dom.s('#example').empty();
+
+		const table = new DataTable('#example', {
+			columns: [
+				{ title: 'Zero', data: { _: 0, sort: 2 } },
+				{ title: 'One', data: { _: 1, sort: 2 } }
+			],
+			data: [
+				['A', 'B', 1],
+				['C', 'D', 2]
+			]
+		});
+
+		expect(table.cell(0, 0).data()).toBe('A');
+		expect(table.cell(0, 1).data()).toBe('B');
+	});
 });

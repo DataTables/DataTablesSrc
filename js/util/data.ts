@@ -125,7 +125,7 @@ export function get(dataPoint: string | number | null | GetFunction | PlainObjec
 		let o: {[key: string]: GetFunction} = {};
 
 		object.each(dataPoint as PlainObject, function (key, val) {
-			if (val) {
+			if (val || val === 0) {
 				o[key] = get(val as string);
 			}
 		});
