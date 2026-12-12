@@ -21,6 +21,10 @@ const Api = function (context, data?) {
 
 	this.context = toContextArray(context);
 
+	// Rows, columns and opts selected by this instance. Not on the prototype,
+	// where all instances would share (and overwrite) the same object
+	this.selector = { rows: undefined, cols: undefined, opts: undefined };
+
 	// Initial data
 	arrayApply(this as any, data);
 
@@ -218,13 +222,6 @@ util.object.assign(Api.prototype, {
 
 	reverse: __arrayProto.reverse,
 
-	// Object with rows, columns and opts
-	selector: {
-		rows: undefined,
-		cols: undefined,
-		opts: undefined
-	},
-
 	shift: __arrayProto.shift,
 
 	slice() {
@@ -384,6 +381,7 @@ function createApiClass(name: string) {
 	let newClass = function (context: Context[], data: any[]) {
 		// Same as the main API constructor
 		this.context = toContextArray(context);
+		this.selector = { rows: undefined, cols: undefined, opts: undefined };
 		arrayApply(this as any, data);
 
 		// Extend the API with properties that execute in this scope, both for

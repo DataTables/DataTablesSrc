@@ -127,5 +127,24 @@ describe('cells- cells().every()', function() {
 
 			expect(DataTable.util.unique(iteratedCells).length).toBe(6);
 		});
+
+		dt.html('basic');
+		it('Uses its own selector-modifier when other selectors were used in between', function() {
+			let table = $('#example').DataTable();
+			let found = 0;
+
+			table.search('London').draw();
+
+			let cells = table.cells(null, 0);
+
+			// Another selection, with a different selector-modifier
+			table.rows({ search: 'applied' });
+
+			cells.every(function() {
+				found++;
+			});
+
+			expect(found).toBe(57);
+		});
 	});
 });
