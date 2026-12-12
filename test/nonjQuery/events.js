@@ -114,6 +114,32 @@ describe('nonjQuery - events', function () {
 		expect(second).toBe(1);
 	});
 
+	it('Removes all event handlers when called without arguments', function () {
+		let button = document.createElement('button');
+		let called = 0;
+		let handler = function () {
+			called++;
+		};
+
+		document.body.appendChild(button);
+
+		try {
+			DataTable.Dom.s(button)
+				.on('click', handler)
+				.on('click.a', handler)
+				.on('click.b', handler)
+				.on('click.c', handler);
+
+			DataTable.Dom.s(button).off();
+
+			button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+		} finally {
+			button.remove();
+		}
+
+		expect(called).toBe(0);
+	});
+
 	it('Does not fire delegated mouseenter when moving inside the matched element', function () {
 		let container = document.createElement('div');
 		let cell = document.createElement('div');
