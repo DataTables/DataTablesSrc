@@ -360,8 +360,9 @@ export function remove(
 		removeEvents = stored.filter(wrapped => wrapped.type === eventName);
 	}
 	else {
-		// No name, use all events
-		removeEvents = stored;
+		// No name, use all events. A copy, since `stored` is modified while
+		// removing them below
+		removeEvents = stored.slice();
 	}
 
 	// If namespaces were given then we need to filter down to just those event
