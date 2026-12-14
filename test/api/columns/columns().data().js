@@ -74,6 +74,20 @@ describe('columns- columns().data()', function() {
 		it('Data is returned for all columns.', function() {
 			checkAllColumns();
 		});
+
+		dt.html('basic');
+		it('Uses its own selector-modifier when other selectors were used in between', function() {
+			let table = $('#example').DataTable();
+
+			table.search('London').draw();
+
+			let columns = table.columns(0, { search: 'applied' });
+
+			// Another selection, with the default selector-modifier
+			table.rows();
+
+			expect(columns.data().count()).toBe(12);
+		});
 	});
 
 	// TK COLIN see if this can be tidied up

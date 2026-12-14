@@ -90,5 +90,25 @@ describe('columns- columns().every()', function() {
 
 			expect($('tbody tr:first-child td:first-child').text()).toBe('Paul Byrd');
 		});
+
+		dt.html('basic');
+		it('Uses its own selector-modifier when other selectors were used in between', function() {
+			let table = $('#example').DataTable();
+			let counts = [];
+
+			table.search('London').draw();
+
+			let columns = table.columns({ search: 'applied' });
+
+			// Another selection, with the default selector-modifier
+			table.rows();
+
+			columns.every(function() {
+				counts.push(this.data().count());
+			});
+
+			expect(counts.length).toBe(6);
+			expect(counts[0]).toBe(12);
+		});
 	});
 });
