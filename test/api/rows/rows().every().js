@@ -67,5 +67,26 @@ describe('rows- rows().every()', function() {
 
 			expect(tagged.sort().toString() == iterated.sort().toString()).toBe(true);
 		});
+
+		dt.html('basic');
+		it('Uses its own selector-modifier when other selectors were used in between', function() {
+			let table = $('#example').DataTable();
+			let found = 0;
+
+			table.search('London').draw();
+
+			let rows = table.rows();
+
+			// Another selection, with a different selector-modifier
+			table.rows({ search: 'applied' });
+
+			rows.every(function() {
+				if (this.data() !== undefined) {
+					found++;
+				}
+			});
+
+			expect(found).toBe(57);
+		});
 	});
 });
