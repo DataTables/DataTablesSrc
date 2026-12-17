@@ -69,7 +69,7 @@ describe( 'Static method - type', function() {
 			var ret = DataTable.type('test');
 
 			expect( ret.className ).toBe( 'dt-center' );
-			expect( typeof ret.detect ).toBe( 'function' );
+			expect( typeof ret.detect ).toBe( 'object' );
 			expect( typeof ret.order ).toBe( 'object' );
 			expect( typeof ret.order.pre ).toBe( 'function' );
 			expect( typeof ret.search ).toBe( 'function' );

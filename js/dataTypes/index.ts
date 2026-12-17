@@ -154,9 +154,7 @@ export function register(
 		return {
 			autoRender: store.autoRender[name],
 			className: store.className[name],
-			detect: store.detect.find(function (fn: any) {
-				return fn._name === name;
-			}),
+			detect: store.detect.find(d => d.name === name),
 			order: {
 				pre: store.order[name + '-pre'],
 				asc: store.order[name + '-asc'],
@@ -268,6 +266,6 @@ export function register(
 // Get a list of types
 export function types() {
 	return store.detect.map(function (detect: any) {
-		return detect._name;
+		return detect.name;
 	});
 }
