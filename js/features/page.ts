@@ -190,7 +190,7 @@ function _pagingDraw(
 	host.empty().append(wrapped);
 
 	if (activeEl) {
-		host.find('[data-dt-idx="' + activeEl + '"]').trigger('focus');
+		host.find('[data-dt-idx="' + activeEl + '"]').focus();
 	}
 
 	// Responsive - check if the buttons are over two lines based on the

@@ -1,27 +1,12 @@
 import { WrappedHandler } from './interface';
 
-/** Each element with an event attached needs a unique id */
-let _uidCounter = 1;
-
 /**
- * All wrapped event handlers are stored in this array so we can refer back to
- * them for removal. Each entry in the array is for a unique element, using the
- * index to refer to it (the `uid` that is attached to the element).
+ * All wrapped event handlers are stored here, per element, so we can refer
+ * back to them for removal. A `WeakMap` so that the handlers of an element
+ * that is no longer referenced (e.g. removed from the document without `off()`)
+ * can be garbage collected along with it, as they are with jQuery.
  */
-const _eventStore: Array<WrappedHandler[]> = [];
-
-/**
- * Get a unique id that can be assigned to an element.
- *
- * @returns UID
- */
-function getUid(el: any) {
-	if (!el._event_uid) {
-		el._event_uid = _uidCounter++;
-	}
-
-	return el._event_uid;
-}
+const _eventStore = new WeakMap<EventTarget, WrappedHandler[]>();
 
 /**
  * Get all event handlers that have been assigned to an element
@@ -30,13 +15,7 @@ function getUid(el: any) {
  * @returns Array of functions
  */
 export function get(el: Element | Window | Document | EventTarget) {
-	let uid = (el as any)._event_uid;
-
-	if (!uid || !_eventStore[uid]) {
-		return null;
-	}
-
-	return _eventStore[uid];
+	return _eventStore.get(el) || null;
 }
 
 /**
@@ -49,13 +28,14 @@ export function set(
 	el: Element | Window | Document | EventTarget,
 	wrapper: WrappedHandler
 ) {
-	let uid = getUid(el);
+	let store = _eventStore.get(el);
 
-	if (_eventStore[uid] === undefined) {
-		_eventStore[uid] = [];
+	if (store === undefined) {
+		store = [];
+		_eventStore.set(el, store);
 	}
 
-	_eventStore[uid].push(wrapper);
+	store.push(wrapper);
 }
 
 /**
