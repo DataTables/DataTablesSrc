@@ -120,8 +120,14 @@ export function initComplete(settings: Context) {
 	settings.initDone = true;
 
 	// If the footer element is empty after initialisation, then remove it
+	// unless scrolling is enabled, for reselection of the table
 	let tfoot = Dom.s(settings.tfoot);
-	if (tfoot.children().count() === 0) {
+
+	if (
+		tfoot.children().count() === 0 &&
+		!settings.scroll.y &&
+		!settings.scroll.x
+	) {
 		tfoot.remove();
 	}
 
