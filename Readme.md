@@ -1,7 +1,7 @@
 
-# DataTables - enhance HTML tables
+# DataTables - advanced HTML tables
 
-This git repository contains the un-built source files for DataTables - a JavaScipt table enhancing library. If you are looking to use DataTables, please use our [download builder](https://datatables.net/download), which include [CDN](https://cdn.datatables.net) and package options, including NPM.
+This git repository contains the un-built source files for [DataTables](https://datatables.net/) - a JavaScipt table enhancing library. If you are looking to use DataTables, please use our [download builder](https://datatables.net/download), which include [CDN](https://cdn.datatables.net) and package options, including NPM.
 
 
 ## Installing DataTables
