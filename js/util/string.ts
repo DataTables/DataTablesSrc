@@ -1,4 +1,3 @@
-
 import { reHtml, reRegexCharacters } from './regex';
 
 type TStripHtml = <T>(val: T, replacement?: string) => T;
@@ -6,7 +5,6 @@ type TEscapeHtml = <T>(val: T) => T;
 type TNormalize = <T>(val: T, both?: boolean) => T;
 
 const maxStrLen = Math.pow(2, 28);
-
 
 /**
  * DataTables default string normalisation. Remove diacritics from a string by
@@ -19,7 +17,7 @@ const maxStrLen = Math.pow(2, 28);
  * @param both Include both the normalised and original in the return
  * @returns Normalised string, or original value if not a string
  */
-let _normalize: TNormalize = function(val: any, both?: boolean) {
+let _normalize: TNormalize = function (val: any, both?: boolean) {
 	if (typeof val !== 'string') {
 		return val;
 	}
@@ -45,7 +43,7 @@ let _normalize: TNormalize = function(val: any, both?: boolean) {
  * @param replacement Value to replace the tags with
  * @returns Stripped value
  */
-let _stripHtml: TStripHtml = function <T>(input: T, replacement: string='') {
+let _stripHtml: TStripHtml = function <T>(input: T, replacement: string = '') {
 	if (!input || typeof input !== 'string') {
 		return input;
 	}
@@ -79,15 +77,32 @@ let _stripHtml: TStripHtml = function <T>(input: T, replacement: string='') {
  * @returns Escaped value
  */
 let _escapeHtml: TEscapeHtml = function <T>(val: T) {
-	let d = Array.isArray(val) ? val.join(',') : val;
+	if (
+		val === null ||
+		val === undefined ||
+		typeof val === 'number' ||
+		typeof val === 'boolean' ||
+		typeof val === 'bigint'
+	) {
+		return val;
+	}
 
-	return typeof d === 'string'
-		? (d
-				.replace(/&/g, '&amp;')
-				.replace(/</g, '&lt;')
-				.replace(/>/g, '&gt;')
-				.replace(/"/g, '&quot;') as T)
-		: d;
+	let d: string;
+
+	try {
+		d = Array.isArray(val) ? val.join(',') : String(val);
+	} catch {
+		// Handle objects with null prototypes (e.g. Object.create(null))
+		// or custom toString/Symbol.toPrimitive methods
+		return '' as T;
+	}
+
+	return d
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;')
+		.replace(/'/g, '&#39;') as T;
 };
 
 /**
@@ -120,10 +135,8 @@ export function escapeHtml<T>(mixed: T) {
 		_escapeHtml = mixed as TEscapeHtml;
 		return;
 	}
-	else if (type === 'string' || Array.isArray(mixed)) {
-		return _escapeHtml(mixed);
-	}
-	return mixed;
+	
+	return _escapeHtml(mixed);
 }
 
 /**
