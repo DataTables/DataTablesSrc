@@ -20,6 +20,8 @@ export declare const DataTable: typeof _DataTable;
 
 // Main API & Common Interfaces. `Api` (value and type) come from here
 export * from '../dist/api/interface';
+export { NumberRendererOptions } from '../dist/dataTypes/number';
+
 
 // Aliased import / exports
 import { DataType, DataTypeDetect } from '../dist/dataTypes';

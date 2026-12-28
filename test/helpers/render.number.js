@@ -375,3 +375,274 @@ describe('Render - number - XSS', function () {
 		expect($('#example tbody td').children().length).toBe(0);
 	});
 });
+
+describe('Render - number - options object', function () {
+	dt.libs({
+		js: ['jquery', 'datatables'],
+		css: ['datatables']
+	});
+
+	function createTable(values, options) {
+		return new DataTable('#example', {
+			order: [],
+			data: values.map(function (v) {
+				return [v];
+			}),
+			columns: [
+				{
+					title: 'Number',
+					render: DataTable.render.number(options)
+				}
+			]
+		});
+	}
+
+	function cellText(rowIdx) {
+		return $('#example tbody tr').eq(rowIdx).find('td').text();
+	}
+
+	// --- Defaults ---
+
+	dt.html('empty_no_header');
+	it('Accepts an empty options object using defaults', function () {
+		createTable([1234.56, -1234.56, 0], {});
+
+		expect(cellText(0)).toBe('1,235');
+		expect(cellText(1)).toBe('-1,235');
+		expect(cellText(2)).toBe('0');
+	});
+
+	// --- thousands & decimal ---
+
+	dt.html('empty_no_header');
+	it('Applies custom thousands and decimal separators', function () {
+		createTable([1234567.89, 1000.5], {
+			thousands: '.',
+			decimal: ',',
+			precision: 2
+		});
+
+		expect(cellText(0)).toBe('1.234.567,89');
+		expect(cellText(1)).toBe('1.000,50');
+	});
+
+	dt.html('empty_no_header');
+	it('Allows empty string for thousands separator', function () {
+		createTable([1234567.89], {
+			thousands: '',
+			decimal: '.',
+			precision: 2
+		});
+
+		expect(cellText(0)).toBe('1234567.89');
+	});
+
+	dt.html('empty_no_header');
+	it('Uses locale separators when thousands and decimal are null', function () {
+		// Derive expected locale characters dynamically so the test passes in any environment
+		const parts = new Intl.NumberFormat().formatToParts(1234.5);
+		const localeThousands =
+			parts.find(p => p.type === 'group')?.value ?? '';
+		const localeDecimal =
+			parts.find(p => p.type === 'decimal')?.value ?? '.';
+
+		createTable([1234.56], {
+			thousands: null,
+			decimal: null,
+			precision: 2
+		});
+
+		expect(cellText(0)).toBe(`1${localeThousands}234${localeDecimal}56`);
+	});
+
+	// --- precision ---
+
+	dt.html('empty_no_header');
+	it('Rounds and pads according to precision', function () {
+		createTable([1234.567, 1234.564, 1234, 1234.5], {
+			thousands: ',',
+			decimal: '.',
+			precision: 2
+		});
+
+		expect(cellText(0)).toBe('1,234.57');
+		expect(cellText(1)).toBe('1,234.56');
+		expect(cellText(2)).toBe('1,234.00');
+		expect(cellText(3)).toBe('1,234.50');
+	});
+
+	dt.html('empty_no_header');
+	it('Rounds to integer when precision is 0', function () {
+		createTable([1234.6, 1234.4, -1234.6], {
+			thousands: ',',
+			decimal: '.',
+			precision: 0
+		});
+
+		expect(cellText(0)).toBe('1,235');
+		expect(cellText(1)).toBe('1,234');
+		expect(cellText(2)).toBe('-1,235');
+	});
+
+	// --- prefix & postfix ---
+
+	dt.html('empty_no_header');
+	it('Adds prefix and postfix strings', function () {
+		createTable([1234.5, -1234.5], {
+			thousands: ',',
+			decimal: '.',
+			precision: 2,
+			prefix: '$',
+			postfix: ' USD'
+		});
+
+		expect(cellText(0)).toBe('$1,234.50 USD');
+		expect(cellText(1)).toBe('-$1,234.50 USD');
+	});
+
+	// --- brackets ---
+
+	dt.html('empty_no_header');
+	it('Displays negative numbers in parentheses when brackets is true', function () {
+		createTable([-1234.56, 1234.56, 0], {
+			thousands: ',',
+			decimal: '.',
+			precision: 2,
+			brackets: true
+		});
+
+		expect(cellText(0)).toBe('(1,234.56)');
+		expect(cellText(1)).toBe('1,234.56');
+		expect(cellText(2)).toBe('0.00');
+	});
+
+	dt.html('empty_no_header');
+	it('Displays standard minus sign when brackets is false', function () {
+		createTable([-1234.56], {
+			thousands: ',',
+			decimal: '.',
+			precision: 2,
+			brackets: false
+		});
+
+		expect(cellText(0)).toBe('-1,234.56');
+	});
+
+	dt.html('empty_no_header');
+	it('Combines brackets with prefix and postfix', function () {
+		createTable([-1234.56, 1234.56], {
+			thousands: ',',
+			decimal: '.',
+			precision: 2,
+			prefix: '$',
+			postfix: ' USD',
+			brackets: true
+		});
+
+		expect(cellText(0)).toBe('($1,234.56 USD)');
+		expect(cellText(1)).toBe('$1,234.56 USD');
+	});
+
+	// --- exp ---
+
+	dt.html('empty_no_header');
+	it('Always uses scientific notation when exp is true', function () {
+		createTable([1234.56, 0.0045, -9876], {
+			decimal: '.',
+			precision: 2,
+			exp: true
+		});
+
+		expect(cellText(0)).toBe('1.23 x 103');
+		expect(cellText(1)).toBe('4.50 x 10-3');
+		expect(cellText(2)).toBe('-9.88 x 103');
+	});
+
+	dt.html('empty_no_header');
+	it('Never uses scientific notation when exp is false', function () {
+		createTable([1000000000, 0.000001], {
+			thousands: ',',
+			decimal: '.',
+			precision: 6,
+			exp: false
+		});
+
+		expect(cellText(0)).toBe('1,000,000,000.000000');
+		expect(cellText(1)).toBe('0.000001');
+	});
+
+	dt.html('empty_no_header');
+	it('Uses scientific notation only outside [min, max] thresholds', function () {
+		createTable([0.0005, 0.001, 500, 99999, 100000, 500000], {
+			thousands: ',',
+			decimal: '.',
+			precision: 2,
+			exp: [0.001, 100000]
+		});
+
+		// Below lower threshold -> exp
+		expect(cellText(0)).toBe('5.00 x 10-4');
+		// At / inside thresholds -> standard
+		expect(cellText(1)).toBe('0.00');
+		expect(cellText(2)).toBe('500.00');
+		expect(cellText(3)).toBe('99,999.00');
+		expect(cellText(4)).toBe('1.00 x 105');
+		// Above upper threshold -> exp
+		expect(cellText(5)).toBe('5.00 x 105');
+	});
+
+	dt.html('empty_no_header');
+	it('Applies exp [min, max] thresholds to negative numbers by magnitude', function () {
+		createTable([-0.0005, -500, -500000], {
+			thousands: ',',
+			decimal: '.',
+			precision: 2,
+			exp: [0.001, 100000]
+		});
+
+		expect(cellText(0)).toBe('-5.00 x 10-4');
+		expect(cellText(1)).toBe('-500.00');
+		expect(cellText(2)).toBe('-5.00 x 105');
+	});
+
+	dt.html('empty_no_header');
+	it('Combines exp with brackets, prefix, and postfix', function () {
+		createTable([-500000], {
+			decimal: '.',
+			precision: 2,
+			prefix: '$',
+			postfix: ' USD',
+			brackets: true,
+			exp: true
+		});
+
+		expect(cellText(0)).toBe('($5.00 x 105 USD)');
+	});
+
+	// --- Edge cases & safety ---
+
+	dt.html('empty_no_header');
+	it('Handles numeric strings, null, undefined, and non-numeric values safely', function () {
+		const xss = '<img src="x" onerror="window.__dtXssTriggered = true">';
+		window.__dtXssTriggered = false;
+
+		createTable(['1234.56', null, undefined, 'not a number', xss], {
+			thousands: ',',
+			decimal: '.',
+			precision: 2,
+			prefix: '$',
+			brackets: true
+		});
+
+		expect(cellText(0)).toBe('$1,234.56');
+		expect(cellText(1)).toBe('');
+		expect(cellText(2)).toBe('');
+		expect(cellText(3)).toBe('not a number');
+		expect(window.__dtXssTriggered).toBe(false);
+		expect($('#example tbody tr').eq(4).find('td').children().length).toBe(
+			0
+		);
+
+		delete window.__dtXssTriggered;
+	});
+});

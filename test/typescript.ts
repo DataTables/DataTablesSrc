@@ -12,6 +12,7 @@ import DataTable, {
 	DataType,
 	DataTypeDetect,
 	HeaderStructure,
+	NumberRendererOptions,
 	State
 } from "datatables.net";
 import { expectType } from 'tsd';
@@ -187,6 +188,10 @@ expectType<Api<any>>(table.order([
 	[1, 'desc']
 ]));
 
+const numberRenderOptions: NumberRendererOptions = {
+	thousands: "'",
+	precision: 2
+}
 
 /*
  * Cells
