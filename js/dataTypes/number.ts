@@ -91,10 +91,10 @@ export function numberRender(
 	return {
 		display: function (d: unknown) {
 			if (typeof d !== 'number' && typeof d !== 'string') {
-				return d;
+				return util.escapeHtml(d);
 			}
 
-			if (d === '' || d === null) {
+			if (d === '' || d === null || d === Infinity) {
 				return d;
 			}
 
