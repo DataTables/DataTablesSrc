@@ -6,6 +6,8 @@ import util from '../util';
 import { adjustColumnSizing, columnsSumWidth, getColumns } from './columns';
 import { getDisplay } from './draw';
 
+let _sizingTemplate: HTMLTemplateElement | null = null;
+
 /**
  * Recalculate the column widths, if needed (by a column having been
  * invalidated)
@@ -322,7 +324,7 @@ function getWideStrings(settings: Context, colIdx: number) {
 	// data? Recalculate if display based for the column.
 	if (!column.wideStrings || column.widthCalc === 'display') {
 		var allStrings: string[] = [];
-		var collection: any[] = [];
+		var collection: Array<{ str: string; len: number }> = [];
 		let rows = settings.displayMaster;
 
 		if (column.widthCalc === 'display') {
@@ -342,21 +344,15 @@ function getWideStrings(settings: Context, colIdx: number) {
 					? data.innerHTML
 					: data + '';
 
-			// Remove id / name attributes from elements so they
-			// don't interfere with existing elements
-			cellString = cellString
-				.replace(/id=".*?"/g, '')
-				.replace(/name=".*?"/g, '');
-
-			// Don't want script, dialog or template tags in the width
-			// calculations as they are hidden content
-			cellString = cellString
+			// Strip hidden tags only for length estimation — don't mutate
+			// cellString with regexes
+			var forLength = cellString
 				.replace(/<script[\s\S]*?<\/script(?:\s[^>]*)?>/gi, ' ')
 				.replace(/<dialog[\s\S]*?<\/dialog(?:\s[^>]*)?>/gi, ' ')
 				.replace(/<template[\s\S]*?<\/template(?:\s[^>]*)?>/gi, ' ');
 
 			var noHtml = util.string
-				.stripHtml(cellString, ' ')
+				.stripHtml(forLength, ' ')
 				.replace(/&nbsp;/g, ' ');
 
 			collection.push({
@@ -374,8 +370,9 @@ function getWideStrings(settings: Context, colIdx: number) {
 			})
 			.splice(3);
 
+		// Only the top 3 candidates go through DOM-based sanitisation
 		column.wideStrings = collection.map(function (item) {
-			return item.str;
+			return sanitizeForSizing(item.str);
 		});
 
 		// Longest unbroken string
@@ -386,19 +383,83 @@ function getWideStrings(settings: Context, colIdx: number) {
 		});
 
 		if (parts.length) {
-			column.wideStrings.push(parts[0]);
+			column.wideStrings.push(util.escapeHtml(parts[0]));
 		}
 
 		if (parts.length > 1) {
-			column.wideStrings.push(parts[1]);
+			column.wideStrings.push(util.escapeHtml(parts[1]));
 		}
 
 		if (parts.length > 2) {
-			column.wideStrings.push(parts[3]);
+			column.wideStrings.push(util.escapeHtml(parts[2]));
 		}
 	}
 
 	return column.wideStrings;
+}
+
+/**
+ * Clean up an HTML string for column sizing
+ *
+ * @param html The string to clean up
+ * @returns Cleaned string
+ */
+function sanitizeForSizing(data: string | Node): string {
+	// DOM-sourced cell: clone and strip BEFORE reading innerHTML to prevent
+	// XSS on read
+	if (data && typeof data === 'object' && (data as Node).nodeType) {
+		const clone = (data as Element).cloneNode(true) as Element;
+	
+		stripSizingNodes(clone);
+
+		return clone.innerHTML;
+	}
+
+	const html = data + '';
+
+	// Fast path: plain text without tags needs no DOM parsing
+	if (html.indexOf('<') === -1) {
+		return html;
+	}
+
+	if (!_sizingTemplate) {
+		_sizingTemplate = document.createElement('template');
+	}
+
+	_sizingTemplate.innerHTML = html;
+	stripSizingNodes(_sizingTemplate.content);
+
+	const result = _sizingTemplate.innerHTML;
+
+	// Release references to detached nodes
+	_sizingTemplate.innerHTML = '';
+
+	return result;
+}
+
+/**
+ * Remove non-rendering elements from an node, in preparation for the column
+ * width calculation table.
+ *
+ * @param root Node from which the elements should be removed
+ */
+function stripSizingNodes(root: ParentNode): void {
+	// Remove hidden elements and XSS-prone containers (e.g. <svg><style>,
+	// <noscript>)
+	const hidden = root.querySelectorAll(
+		'script, dialog, template, noscript, style'
+	);
+
+	for (let i = 0; i < hidden.length; i++) {
+		hidden[i].remove();
+	}
+
+	const identified = root.querySelectorAll('[id], [name]');
+
+	for (let i = 0; i < identified.length; i++) {
+		identified[i].removeAttribute('id');
+		identified[i].removeAttribute('name');
+	}
 }
 
 /**
