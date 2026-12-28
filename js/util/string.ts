@@ -77,16 +77,6 @@ let _stripHtml: TStripHtml = function <T>(input: T, replacement: string = '') {
  * @returns Escaped value
  */
 let _escapeHtml: TEscapeHtml = function <T>(val: T) {
-	if (
-		val === null ||
-		val === undefined ||
-		typeof val === 'number' ||
-		typeof val === 'boolean' ||
-		typeof val === 'bigint'
-	) {
-		return val;
-	}
-
 	let d: string;
 
 	try {
@@ -136,6 +126,16 @@ export function escapeHtml<T>(mixed: T) {
 		return;
 	}
 	
+	if (
+		mixed === null ||
+		mixed === undefined ||
+		typeof mixed === 'number' ||
+		typeof mixed === 'boolean' ||
+		typeof mixed === 'bigint'
+	) {
+		return mixed;
+	}
+
 	return _escapeHtml(mixed);
 }
 
