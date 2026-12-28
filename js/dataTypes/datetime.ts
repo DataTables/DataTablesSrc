@@ -30,7 +30,14 @@ function __mld(
 		return dtLib[luxonFn](arg1);
 	}
 
-	return dateFn ? dtLib[dateFn](arg1) : dtLib;
+	try {
+		return dateFn ? dtLib[dateFn](arg1) : dtLib;
+	}
+	catch (e) {
+		// noop
+	}
+
+	return '';
 }
 
 var __mlWarning = false;
@@ -188,7 +195,7 @@ function __mlHelper(localeString: string) {
 				type !== 'type' &&
 				!(d instanceof Date)
 			) {
-				return d;
+				return util.escapeHtml(d);
 			}
 
 			// Determine if there is a timezone. If there is, we want to reuse
@@ -206,7 +213,7 @@ function __mlHelper(localeString: string) {
 			var dt = __mldObj(d, from, locale);
 
 			if (dt === null) {
-				return d;
+				return util.escapeHtml(d);
 			}
 
 			if (type === 'sort') {
