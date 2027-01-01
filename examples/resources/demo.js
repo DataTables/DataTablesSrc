@@ -82,6 +82,14 @@ window.dt_demo = {
 				'datatables'
 			);
 		}
+		else if (libName.indexOf('datatype-') === 0) {
+			src = dt_demo._appendFileName(
+				libName.replace('datatype-', ''),
+				'..',
+				type,
+				'datatables'
+			);
+		}
 		else {
 			var lib = types.libs.components[libName];
 			var src = lib[type];
